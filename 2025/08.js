@@ -48,8 +48,56 @@ const solve = (singleCircuit = false) => {
     return sizes[0] * sizes[1] * sizes[2];
 };
 
+const solve2 = (singleCircuit = false) => {
+    const parent = new Map();
+    const size = new Map();
+
+    const makeSet = (p) => {
+        parent.set(p, p);
+        size.set(p, 1);
+    };
+
+    const findSet = (p) => {
+        if (p === parent.get(p)) return p;
+        parent.set(p, findSet(p));
+        return parent.get(p);
+    };
+
+    const unionSet = (a, b) => {
+        const fa = findSet(a);
+        const fb = findSet(b);
+
+        if (fa != fb) {
+            if (size.get(fa) < size.get(fb)) {
+                const tmp = fa;
+                fa = fb;
+                fb = tmp;
+            }
+
+            parent.set(fb, fa);
+            size.set(fa, size.get(fa) + size.get(fb));
+        }
+    };
+
+    for (let i = 0; singleCircuit || i < 10; i++) {
+        const { pair: [p1, p2] } = distances.shift();
+
+        if (!parent.has(p1)) makeSet(p1);
+        if (!parent.has(p2)) makeSet(p2);
+
+        unionSet(p1, p2);
+/*
+        if (circuits.length === 1 && circuits[0].size === 1000) {
+            return connection.pair[0].x() * connection.pair[1].x();
+        }*/
+    }
+
+    const sizes = [...size.values].sort((a, b) => b - a);
+    return sizes[0] * sizes[1] * sizes[2];
+};
+
 if (!args[3] || args[3] === '1') {
-    console.log(solve());
+    console.log(solve2());
 } else {
     console.log(solve(true));
 }
