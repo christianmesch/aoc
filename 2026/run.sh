@@ -1,9 +1,9 @@
 #!/bin/bash
 
-DAYS=( 01 )
+DAYS=( 01 02 )
 
 # Wall of shame (VERY slow solutions):
-# 
+#
 
 STARTALL=$(date +%s.%N)
 for day in "${DAYS[@]}"

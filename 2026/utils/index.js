@@ -18,6 +18,12 @@ const inputs = {
         return inputs.read(inputFileName, sep, leaveEmpty).map(Number);
     },
 
+    readChars: (inputFileName) => {
+        return require('fs')
+            .readFileSync(inputFileName, 'utf-8')
+            .split('');
+    },
+
     readMatch: (inputFileName, regex) => {
         return require('fs')
             .readFileSync(inputFileName, 'utf-8')
@@ -169,6 +175,10 @@ const lists = {
         }
 
         return 0;
+    },
+
+    rotateLeft: (arr) => {
+      return arr.slice(1).concat(arr[0]);
     }
 };
 
